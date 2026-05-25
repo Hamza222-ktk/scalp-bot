@@ -1,0 +1,31 @@
+services:
+  - type: worker
+    name: scalp-bot
+    runtime: python
+    repo: https://github.com/YOUR_GITHUB_USERNAME/scalp-bot  # update this
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m bot.main
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false   # you will paste this in Render dashboard
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: EXCHANGE_ID
+        value: binance
+      - key: MIN_CONFIDENCE
+        value: "80"
+      - key: SCAN_INTERVAL
+        value: "30"
+      - key: TOP_COINS_LIMIT
+        value: "100"
+      - key: MIN_VOLUME
+        value: "5000000"
+      - key: MAX_ACTIVE_SIGNALS
+        value: "2"
+      - key: PAPER_TRADING
+        value: "true"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: DB_PATH
+        value: data/scalp_bot.db

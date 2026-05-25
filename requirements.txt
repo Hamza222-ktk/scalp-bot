@@ -1,0 +1,35 @@
+# ─────────────────────────────────────────────────────────
+#  Scalp Bot — Python dependencies
+#  Install: pip install -r requirements.txt
+# ─────────────────────────────────────────────────────────
+
+# ── Core async framework ───────────────────────────────
+aiohttp>=3.9.0
+
+# ── Exchange connectivity ──────────────────────────────
+ccxt>=4.3.0
+
+# ── Telegram ──────────────────────────────────────────
+python-telegram-bot>=21.0
+
+# ── Technical analysis ────────────────────────────────
+pandas>=2.0.0
+numpy>=1.26.0
+# pandas-ta works on Python <=3.13 (cloud/Render uses 3.11)
+# On Python 3.14 locally it is not needed — indicators use pure pandas/numpy
+
+# ── Utilities ─────────────────────────────────────────
+python-dotenv>=1.0.0
+aiosqlite>=0.20.0        # optional async SQLite (db.py uses sync + asyncio.Lock)
+
+# ── Optional — chart screenshot (bonus feature) ───────
+# Pillow>=10.0.0
+# mplfinance>=0.12.10b0
+
+# ── Optional — voice alerts ───────────────────────────
+# gTTS>=2.5.0
+# playsound>=1.3.0
+
+# ── Dev / testing ─────────────────────────────────────
+# pytest>=8.0.0
+# pytest-asyncio>=0.23.0
